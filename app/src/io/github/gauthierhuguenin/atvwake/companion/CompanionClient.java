@@ -55,6 +55,7 @@ public final class CompanionClient implements Closeable {
     private long inCounter;
     private long xid = random.nextInt(1 << 16);
     private Listener listener;
+    private volatile boolean started;
 
     /** Credentials string produced by pyatv: ltpk:ltsk:atv_id:client_id, all hex. */
     public static final class Credentials {
@@ -127,6 +128,12 @@ public final class CompanionClient implements Closeable {
                 Collections.singletonList("SystemStatus")));
         event("_interest", Collections.singletonMap("_regEvents",
                 Collections.singletonList("TVSystemStatus")));
+        started = true;
+    }
+
+    /** True once the session is set up and events are subscribed. */
+    public boolean isStarted() {
+        return started;
     }
 
     /** Blocks and dispatches events until the connection drops. */
